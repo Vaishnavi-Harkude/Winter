@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rocksteady Music</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Gilroy', Arial, sans-serif;
+            background: #f5f6fa;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            padding: 20px 5%;
+            position: relative;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255,255,255,0.9);
+            border-radius: 8px;
+            padding: 0 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            width: 140px;
+            cursor: pointer;
+        }
+
+        .cart {
+            width: 40px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            padding: 6px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: linear-gradient(45deg, #87adfe, #ff77cd);
+            color: white;
+        }
+
+        .content {
+            max-width: 600px;
+            margin-top: 80px;
+            background: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(94, 28, 68, 0.2);
+        }
+
+        .content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #232d60;
+        }
+
+        .content p {
+            font-size: 18px;
+            color: #6a7199;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .content .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #87adfe, #ff77cd);
+            border-radius: 5px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 3px 8px 22px rgba(94, 28, 68, 0.25);
+            transition: box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .content .btn:hover {
+            box-shadow: 3px 8px 35px rgba(94, 28, 68, 0.5);
+        }
+
+        .icons {
+            margin-top: 30px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .icons img {
+            width: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .icons img:hover {
+            transform: scale(1.2);
+        }
+
+        .girlImg {
+            max-height: 520px;
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(94, 28, 68, 0.3);
+        }
+
+        .social-link {
+            position: fixed;
+            top: 50%;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transform: translateY(-50%);
+        }
+
+        .social-link a {
+            text-decoration: none;
+            color: #6a7199;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .social-link a:hover {
+            color: #ff77cd;
+        }
+
+        /* About section style */
+        .about-content {
+            display: none;
+            max-width: 600px;
+            margin-top: 80px;
+            background: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(94, 28, 68, 0.2);
+            color: #444;
+        }
+
+        .about-content.active {
+            display: block;
+        }
+
+        .about-content h1 {
+            color: #232d60;
+            margin-bottom: 15px;
+            font-size: 38px;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .about-image {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(94, 28, 68, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="container">
+            <div class="navbar">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="Rocksteady Logo" class="logo" />
+                <nav>
+                    <ul>
+                        <li><a id="homeLink" class="active">Home</a></li>
+                        <li><a id="aboutLink">About us</a></li>
+                        <li><a href="#">All Collections</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </nav> 
+                <img src="https://cdn-icons-png.flaticon.com/512/126/126486.png" alt="Cart Icon" class="cart" />
+            </div>
+
+            <!-- Home content -->
+            <div id="homeContent" class="content">
+                <a href="#" class="btn">2023 Collections</a>
+                <h1>Your Fashion <br /> Your Value</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab dolorem consequuntur dolore architecto recusandae iusto quae quis sit provident, perspiciatis dignissimos? Corrupti fugiat similique totam minus reiciendis voluptatem officia temporibus?</p>
+
+                <div class="icons">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook Icon" />
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram Icon" />
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter Icon" />
+                </div>
+            </div>
+
+            <!-- About us content -->
+            <div id="aboutContent" class="about-content">
+                <h1>About Rocksteady Music</h1>
+                <p>Rocksteady Music is a leading fashion and music-inspired lifestyle brand. We focus on quality designs, trending collections, and bringing you the best experience to express your true style and values.</p>
+                <p>Our mission is to build a creative community and empower everyone to find their unique fashion voice. From casual wear to exclusive collections, we provide something special for every style and occasion.</p>
+                <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=800&q=60" alt="Fashion Collection" class="about-image" />
+                <div class="icons" style="margin-top: 25px;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook Icon" />
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram Icon" />
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter Icon" />
+                </div>
+            </div>
+        </div>
+
+        <img src="https://media.istockphoto.com/id/1050903368/photo/woman-in-snowy-winter.jpg?s=612x612&w=0&k=20&c=gFPayyZnEmikSaMv7km6Z9_Xq_sVutVLnBWlRYr4C5A=" alt="Winter Woman" class="girlImg" />
+
+        <div class="social-link">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+
+    <script>
+        const homeLink = document.getElementById('homeLink');
+        const aboutLink = document.getElementById('aboutLink');
+        const homeContent = document.getElementById('homeContent');
+        const aboutContent = document.getElementById('aboutContent');
+
+        homeLink.addEventListener('click', () => {
+            homeContent.style.display = 'block';
+            aboutContent.style.display = 'none';
+            homeLink.classList.add('active');
+            aboutLink.classList.remove('active');
+        });
+
+        aboutLink.addEventListener('click', () => {
+            aboutContent.style.display = 'block';
+            homeContent.style.display = 'none';
+            aboutLink.classList.add('active');
+            homeLink.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
